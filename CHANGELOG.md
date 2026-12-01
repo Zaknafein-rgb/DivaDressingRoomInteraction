@@ -1,5 +1,11 @@
 # Changelog / 更新记录
 
+## FreeCamVR crash fix (2026-12-02)
+
+- FreeCamVR: fixed a crash (access violation in FreeCamVR.dll) when another mod runs a background thread with a very shallow stack, e.g. the .NET finalizer thread of DivaInGameSearch's MmlCpkBridge.dll, opening the search screen crashed the game. A leftover diagnostic in FreeCamVR's QueryPerformanceCounter hook scanned 1 KB of stack without checking the thread's stack top; it is removed, and the remaining stack trace is bounded by the stack top.
+- FreeCamVR: source now also in this repository (`FreeCamVR/src`).
+- FreeCamVR：修复与其他 mod 的后台线程冲突导致的闪退（例如 DivaInGameSearch 打开搜索界面即闪退）。原因是 QueryPerformanceCounter 钩子里遗留的诊断代码扫描栈时没有检查栈顶；已删除，其余扫栈按栈顶截断。
+
 ## PV edition (2026-11-30)
 
 - Interaction in PV playback on the character locked by FreeCamVR, including while the scene is frozen (FreeCamVR P / right B).

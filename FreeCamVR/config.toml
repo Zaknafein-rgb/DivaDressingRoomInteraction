@@ -1,0 +1,87 @@
+enabled = true
+key_pitch_down = 0x0000000000000028      # 方向键下
+lock_height_offset = 0.0   # 锁定：把锁定点上下平移（单位）
+max_focus_distance = 8.0   # 跟随/环绕：比这更远的 PV 焦点视为不可信
+lock_smoothing_y = 0.4     # 锁定：高度的额外平滑（秒），越大越稳
+vr_physics_sync = true
+orbit_height_offset = 0.0  # 环绕：相机额外抬高的高度（单位）
+
+# 键盘：一个字符（"W"）或虚拟键码（0x77 = F8）
+# https://learn.microsoft.com/windows/win32/inputdev/virtual-key-codes
+lock_smoothing = 0.08      # 锁定：对骨骼位置的平滑秒数（0 = 刚性，越大 VR 里越平稳）
+key_reset = 0x0000000000000078           # F9：自由：跳回 PV 相机 / 跟随：清除偏移 / 环绕：回到 PV 相机位置
+lock_bone = "n_hara"       # 锁定的骨骼：cl_kao（头）、kl_kubi（脖子）、cl_mune（胸）、n_hara（髋）
+key_target = "T"           # 锁定：切换到下一个角色
+key_freeze = "P"           # 时停（场景停住，相机 / VR 照常）。Quest：右手 B（切换角色 = 右摇杆按下）
+# freeze_mask = 0x0        # 高级：时停时跳过哪些 ctrl 步骤；不设置 = 自动识别
+key_toggle = 0x0000000000000077          # F8：开 / 关自由相机
+key_back = "S"
+key_mode = 0x0000000000000079            # F10：在 自由 -> 跟随 -> 锁定 之间切换
+key_forward = "W"
+key_up = 0x0000000000000020              # 空格
+motion_smooth = true
+key_turn_left = 0x0000000000000025       # 方向键左
+key_right = "D"
+key_pitch_up = 0x0000000000000026        # 方向键上（vr_lock_pitch 开启时仅桌面模式有效）
+mouse_look = true          # 桌面自由相机：按住鼠标右键拖动来转向 / 上下看（F6 互动开启时关闭）
+mouse_look_button = 0x02   # 0x02 右键，0x04 中键
+mouse_sensitivity = 0.15   # 每像素转动的角度
+mouse_invert_y = false
+key_left = "A"
+key_fast = 0x0000000000000010            # Shift
+key_turn_right = 0x0000000000000027      # 方向键右
+key_fov_out = "X"
+
+# VR 物理：裙子/头发物理每秒的步数（越低越飘）。游戏中修改，约 1 秒生效
+key_down = 0x0000000000000011            # Ctrl
+vr_physics_fps = 90       # 0 = 每对立体画面一次（最平滑）。>0 = 每秒固定的物理步数
+
+# 高帧率下平滑角色动作（true/false，游戏中修改约 1 秒生效）
+key_fov_in = "Z"
+lock_smoothing_xz = 0.3    # 锁定：水平位置的平滑（秒），越大越稳
+fast_multiplier = 4.0
+lock_only = true           # 临时：只用锁定模式。A / F8 = 开关锁定，B / F10 / T = 下一个角色。false = 恢复三种模式
+
+# ---- 跟随模式（自由相机开启时用 F10 / Quest B 切换）
+# 0 自由 : 完全手动的相机
+# 1 跟随 : 沿用 PV 镜头，围绕拍摄对象旋转，并按比例推近 / 拉远
+#          （特写还是特写，远景还是远景；每次切镜都跟着 PV）
+#          A/D / 摇杆 X = 绕圈，W/S / 左摇杆 Y = 拉近/拉远（x0.2..x5），
+#          空格/Ctrl / Quest Y/X = 抬高/压低角度
+# 2 锁定 : 锁定角色的一根骨骼（从游戏骨架读取）并围绕它转
+#          W/S 或左摇杆 Y = 距离，A/D / 摇杆 X = 绕圈，空格/Ctrl / Quest Y/X = 高度
+#          T / 右摇杆按下 = 下一个角色
+#          （找不到角色时退回到 PV 焦点；见 FreeCamVR.log）
+name = "FreeCamVR"
+mirror_x = false           # 如果左右平移/转向感觉反了，设为 true
+description = "支持键盘和 Meta Quest 手柄的自由相机，配合 divaVR 使用。"
+follow_smoothing = 0.25    # 环绕：滑向新焦点所用的秒数（0 = 刚性）
+move_speed = 1.5
+vr_world_scale = 1.1       # VR：世界看起来放大的倍数（1 = 真实大小）。Z = 放大，X = 缩小，实时生效；当前值见 FreeCamVR.log
+vertical_speed = 1.0
+version = "0.1.0"
+fov_speed = 20.0           # 仅桌面模式；VR 中视野由头显决定
+author = "based on MMFreeCamera (mos9527) / TLAC camera (samyuu, BroGamer)"
+snap_turn_degrees = 0      # 0 = 平滑转向；例如 30 = 分段转向（VR 中更舒适）
+
+turn_speed = 90.0          # 每秒转动角度
+stick_deadzone = 0.15
+vr_zoom_speed = 0.5
+follow_snap_distance = 0.5 # 环绕：拍摄对象一帧内跳得比这更远 = 视为切镜 -> 直接跳过去，不滑动（0 = 总是滑动）
+vr_hide_x_2d = true        # VR：隐藏 X Song Pack 的屏幕空间 2D 叠加层（否则会贴在视野上）
+min_distance = 0.3         # 跟随/环绕：离拍摄对象不会比这更近（防穿模）
+log_aet = false
+# hide_aet : 要隐藏的 2D 图层名，用逗号分隔，例如 "logo_a, logo_b"
+vr_render_scale = 1.3      # VR：每个轴的实际渲染分辨率倍数（1.3 = 1.69 倍像素，GPU 负担更重）。1 = 头显默认
+move_relative_to_head = false  # VR：左摇杆朝你看的方向移动，而不是相机朝向
+vr_lock_pitch = true       # VR 中保持相机水平（用头上下看）
+start_enabled = false
+hide_aet = ""   # watermark (pv_mark) is now hidden by HideLyrics
+start_mode = 1             # 第一次打开相机时使用的模式
+vr_hide_pv_2d = true       # VR：隐藏 divaVR 漏掉的 PV 2D 屏幕特效（例如 F2nd Song Pack）
+# log_aet  : 把每个 2D 图层（logo、HUD、特效）的名字写进 FreeCamVR.log，用来找出要隐藏的图层
+dll = ["FreeCamVR.dll"]
+
+# ---------------- FreeCamVR 设置 ----------------
+# 速度单位为游戏单位（约 1 米）每秒
+include = ["."]
