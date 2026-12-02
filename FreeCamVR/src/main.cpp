@@ -2285,8 +2285,22 @@ static float Vdot(Vec3 a, Vec3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 static Vec3 Vcross(Vec3 a, Vec3 b) { return V3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }
 static Vec3 Vunit(Vec3 a) { float l = sqrtf(Vdot(a, a)); return l > 1e-6f ? Vmul(a, 1.f / l) : V3(0, 0, 0); }
 
-extern "C" __declspec(dllexport) int FreeCamVR_GetHands(FcvHands* out) {
+static int FillHands(FcvHands* out);
+// v1 export: the Miku Interaction Stage release (2026-11-30) declares the struct WITHOUT upper[2] and
+// passes a stack variable of that size; writing the v2 size overran its stack (wild pointers, crashes).
+// So FreeCamVR_GetHands writes exactly the v1 layout; v2 callers use FreeCamVR_GetHands2.
+struct FcvHandsV1 { int version; int calibrated; float scale; float head[3]; FcvHand hand[2]; };
+static_assert(sizeof(FcvHandsV1) == offsetof(FcvHands, upper), "v1 layout");
+extern "C" __declspec(dllexport) int FreeCamVR_GetHands(FcvHandsV1* out) {
     if (!out) return 0;
+    FcvHands full;
+    int r = FillHands(&full);
+    memcpy(out, &full, sizeof *out);
+    out->version = 1;
+    return r;
+}
+extern "C" __declspec(dllexport) int FreeCamVR_GetHands2(FcvHands* out) { return out ? FillHands(out) : 0; }
+static int FillHands(FcvHands* out) {
     memset(out, 0, sizeof *out);
     out->version = 2;
     uint64_t seq = g_camCapSeq;

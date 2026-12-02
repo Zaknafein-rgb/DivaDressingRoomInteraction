@@ -1,5 +1,10 @@
 # Changelog / 更新记录
 
+## FreeCamVR / interaction compatibility fix (2026-12-02, evening)
+
+- FreeCamVR: `FreeCamVR_GetHands` wrote a larger struct (v2, with two extra button fields) than the released interaction mod (v1) reserves for it, overwriting 8 bytes of its stack every frame while interaction (F6) is on, with or without VR, which could break grabbing or crash with garbage pointers. `FreeCamVR_GetHands` now writes exactly the v1 layout; the v2 layout moved to the new export `FreeCamVR_GetHands2`.
+- FreeCamVR：`FreeCamVR_GetHands` 写入的结构体（v2，多两个按键字段）比已发布的互动 mod（v1）预留的大，互动（F6）开启时每帧都会覆盖其栈上 8 字节（不论是否 VR），可能导致抓取失灵或野指针崩溃。现在 `FreeCamVR_GetHands` 只写 v1 大小，v2 改为新导出 `FreeCamVR_GetHands2`。
+
 ## FreeCamVR crash fix (2026-12-02)
 
 - FreeCamVR: fixed a crash (access violation in FreeCamVR.dll) when another mod runs a background thread with a very shallow stack, e.g. the .NET finalizer thread of DivaInGameSearch's MmlCpkBridge.dll, opening the search screen crashed the game. A leftover diagnostic in FreeCamVR's QueryPerformanceCounter hook scanned 1 KB of stack without checking the thread's stack top; it is removed, and the remaining stack trace is bounded by the stack top.
